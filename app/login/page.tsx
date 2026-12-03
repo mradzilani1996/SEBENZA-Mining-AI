@@ -39,7 +39,7 @@ export default function LoginPage() {
   }
 
   return <main className="auth-page">
-    <div className="auth-visual"><div className="auth-brand"><span><Pickaxe size={25}/></span><div><b>SEBENZA</b><small>MINING AI</small></div></div><div className="auth-message"><div className="auth-kicker">WORK SMARTER. MINE SAFER.</div><h1>Mining knowledge.<br/><em>At your command.</em></h1><p>A secure workspace for mining teams, technical knowledge and operational insight.</p></div><div className="auth-foot">A MATT GROUP (PTY LTD) PRODUCT</div></div>
+    <div className="auth-visual"><div className="auth-brand"><img className="auth-logo-image" src="https://at.adobe.com/BRTtqt0XtKdzXm8l" alt="SEBENZA Mining AI official logo"/></div><div className="auth-message"><div className="auth-kicker">WORK SMARTER. MINE SAFER.</div><h1>Mining knowledge.<br/><em>At your command.</em></h1><p>A secure workspace for mining teams, technical knowledge and operational insight.</p></div><div className="auth-foot">A MATT GROUP (PTY LTD) PRODUCT</div></div>
     <section className="auth-panel"><Link href="/" className="auth-back"><ArrowLeft size={15}/> BACK TO WEBSITE</Link><div className="auth-form-wrap"><div className="auth-icon"><LockKeyhole size={20}/></div><div className="eyebrow">SEBENZA SECURE ACCESS</div><h2>{mode==='signin'?'Welcome back':'Create your account'}</h2><p>{mode==='signin'?'Sign in to access your company mining workspace.':'Register to set up your secure mining workspace.'}</p>
       <form onSubmit={submit} className="auth-form">
         {mode==='signup'&&<label>Full name<input value={name} onChange={e=>setName(e.target.value)} required minLength={2} autoComplete="name" placeholder="Your full name"/></label>}
