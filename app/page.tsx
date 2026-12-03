@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import {
   Activity, ArrowUpRight, BookOpen, Bot, ChevronRight, CircleHelp,
-  ClipboardList, FileSearch, HardHat, Image as ImageIcon, Layers, Menu, MessageSquare,
+  ClipboardList, FileSearch, HardHat, Layers, Menu, MessageSquare,
   Pickaxe, Radio, Send, ShieldCheck, Truck, Waves, X, Zap
 } from 'lucide-react';
 
@@ -53,7 +53,7 @@ export default function Home() {
           <div className="hero-actions"><a href="#ask-sebenza" className="button-primary">EXPLORE THE WORKSPACE <ChevronRight size={17}/></a><span className="hero-note"><i/> PLATFORM PREVIEW</span></div>
         </div>
         <div className="hero-art logo-art">
-          <img src="https://at.adobe.com/Ajr6ZPRugH2QME1X" alt="SEBENZA Mining AI official logo — Work Smarter. Mine Safer. Product of Matt Group Pty Ltd."/>
+          <img src="https://at.adobe.com/pWFZCuG8JWRaY8gQ" alt="SEBENZA Mining AI official logo — Work Smarter. Mine Safer. Product of Matt Group Pty Ltd." loading="eager" fetchPriority="high" decoding="async"/>
         </div>
         <div className="hero-bottom"><span>A MATT GROUP (PTY LTD) PRODUCT</span><span>MINING INTELLIGENCE PLATFORM <b>↗</b></span></div>
       </section>
