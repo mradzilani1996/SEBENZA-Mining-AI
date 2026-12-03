@@ -21,6 +21,7 @@ export default function LoginPage() {
     e.preventDefault(); setBusy(true); setError(''); setMessage('');
     try {
       const supabase = createClient();
+      if (mode === 'signup' && (password.length < 12 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password))) throw new Error('For a new account, use at least 12 characters with uppercase and lowercase letters, a number and a symbol.');
       if (mode === 'signin') {
         const {error} = await supabase.auth.signInWithPassword({email:email.trim(),password});
         if (error) throw error;
@@ -44,7 +45,7 @@ export default function LoginPage() {
       <form onSubmit={submit} className="auth-form">
         {mode==='signup'&&<label>Full name<input value={name} onChange={e=>setName(e.target.value)} required minLength={2} autoComplete="name" placeholder="Your full name"/></label>}
         <label>Work email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="email" placeholder="name@company.com"/></label>
-        <label>Password<span className="password-field"><input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} required minLength={8} autoComplete={mode==='signin'?'current-password':'new-password'} placeholder="At least 8 characters"/><button type="button" onClick={()=>setShowPassword(!showPassword)} aria-label="Toggle password visibility">{showPassword?<EyeOff size={16}/>:<Eye size={16}/>}</button></span></label>
+        <label>Password<span className="password-field"><input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} required minLength={mode==='signup'?12:8} autoComplete={mode==='signin'?'current-password':'new-password'} placeholder={mode==='signup'?'12+ characters, mixed case, number and symbol':'Your password'}/><button type="button" onClick={()=>setShowPassword(!showPassword)} aria-label="Toggle password visibility">{showPassword?<EyeOff size={16}/>:<Eye size={16}/>}</button></span></label>
         {error&&<div className="auth-error">{error}</div>}{message&&<div className="auth-success">{message}</div>}
         <button className="auth-submit" disabled={busy}>{busy?'PLEASE WAIT…':mode==='signin'?'SIGN IN TO SEBENZA':'CREATE ACCOUNT'}</button>
       </form>
