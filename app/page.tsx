@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import {
   Activity, ArrowUpRight, BookOpen, Bot, ChevronRight, CircleHelp,
-  ClipboardList, FileSearch, HardHat, Layers, Menu, MessageSquare,
+  ClipboardList, FileSearch, HardHat, Image as ImageIcon, Layers, Menu, MessageSquare,
   Pickaxe, Radio, Send, ShieldCheck, Truck, Waves, X, Zap
 } from 'lucide-react';
 
@@ -47,22 +47,15 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-main">
-          <div className="hero-label"><span className="label-rule"/> MINING KNOWLEDGE. ONE PLACE.</div>
-          <h1>Built around<br/>the <em>work</em> of<br/>mining.</h1>
-          <p className="hero-lead">A dedicated AI workspace for the people, processes and technical knowledge that keep mines operating.</p>
+          <div className="hero-label"><span className="label-rule"/> WORK SMARTER. MINE SAFER.</div>
+          <h1>Mining intelligence.<br/><em>Made for mines.</em></h1>
+          <p className="hero-lead">A mining-focused intelligence workspace for operations, engineering, safety and the technical knowledge behind every shift.</p>
           <div className="hero-actions"><a href="#ask-sebenza" className="button-primary">EXPLORE THE WORKSPACE <ChevronRight size={17}/></a><span className="hero-note"><i/> PLATFORM PREVIEW</span></div>
         </div>
-        <div className="hero-art" aria-label="Technical illustration of underground mine development">
-          <div className="art-top"><span>UNDERGROUND DEVELOPMENT</span><span>SECTION A—A / 01</span></div>
-          <div className="art-contour contour-one"/><div className="art-contour contour-two"/><div className="art-contour contour-three"/>
-          <div className="art-tunnel"><div className="tunnel-track"/><div className="tunnel-light"/></div>
-          <div className="art-grid-lines"/>
-          <div className="art-callout callout-one"><i/> LEVEL 12</div>
-          <div className="art-callout callout-two"><i/> ACCESS DRIVE</div>
-          <div className="art-scale"><span>0</span><i/><i/><i/><i/><span>50 M</span></div>
-          <div className="art-caption"><b>01</b><span>ENGINEERED FOR<br/>REAL MINE CONDITIONS</span></div>
+        <div className="hero-art logo-art">
+          <img src="https://at.adobe.com/Ajr6ZPRugH2QME1X" alt="SEBENZA Mining AI official logo — Work Smarter. Mine Safer. Product of Matt Group Pty Ltd."/>
         </div>
-        <div className="hero-bottom"><span>PRODUCT OF MATT GROUP (PTY) LTD</span><span>DESIGNED FOR MINING OPERATIONS <b>↗</b></span></div>
+        <div className="hero-bottom"><span>A MATT GROUP (PTY LTD) PRODUCT</span><span>MINING INTELLIGENCE PLATFORM <b>↗</b></span></div>
       </section>
 
       <section className="intro-band" id="platform">
