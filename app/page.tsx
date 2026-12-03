@@ -77,7 +77,7 @@ export default function Home() {
               </form>
               <div className="suggested-label">NEED A STARTING POINT?</div>
               <div className="suggested-questions">{['Explain a mining method','Review an equipment problem','Structure a shift report'].map(s => <button key={s} onClick={() => ask(s)}>{s}<ArrowUpRight size={14}/></button>)}</div>
-            </div> : <div className="assistant-response"><div className="eyebrow">YOUR QUESTION</div><h3>{question}</h3><div className="preview-notice"><Zap size={19}/><div><b>AI SERVICE NOT YET CONNECTED</b><p>This is the working interface preview. Live AI answers and mine-specific source references will be enabled in the next development stage.</p></div></div><button className="clear-question" onClick={() => {setSubmitted(false);setQuestion('');}}>← ASK ANOTHER QUESTION</button></div>}
+            </div> : <div className="assistant-response"><div className="eyebrow">YOUR QUESTION</div><h3>{question}</h3><div className="preview-notice"><ShieldCheck size={19}/><div><b>CONTINUE IN YOUR SECURE WORKSPACE</b><p>Sign in to ask SEBENZA. Your question will be handled inside your company workspace, with access to approved mine knowledge where available.</p></div></div><a className="button-primary" href="/login">SIGN IN TO ASK SEBENZA <ChevronRight size={17}/></a><button className="clear-question" onClick={() => {setSubmitted(false);setQuestion('');}}>← ASK ANOTHER QUESTION</button></div>}
             <div className="assistant-foot"><span><Radio size={13}/> INTERFACE AVAILABLE</span><span>SEBENZA / 2026</span></div>
           </div>
           <aside className="workspace-aside">
