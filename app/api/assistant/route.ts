@@ -19,8 +19,8 @@ export async function POST(request:Request){
   const chunks=matched||[];
   const ids=[...new Set(chunks.map(x=>x.document_id))];let citations:any[]=[];
   if(ids.length){const {data}=await db.from('knowledge_documents').select('id,title,document_type').eq('company_id',thread.company_id).in('id',ids);citations=data||[];}
-  const key=process.env.AI_GATEWAY_API_KEY;
-  if(!key)return NextResponse.json({error:'AI engine is not configured. Add AI_GATEWAY_API_KEY to the Vercel project environment and redeploy.'},{status:503});
+  const key=process.env.AI_GATEWAY_API_KEY||request.headers.get('x-vercel-oidc-token');
+  if(!key)return NextResponse.json({error:'AI Gateway authentication is unavailable. Confirm Secure Backend Access with OIDC is enabled for this Vercel project, or configure AI_GATEWAY_API_KEY.'},{status:503});
   const excerpts=chunks.map((x,i)=>'[Source '+(i+1)+'] '+x.content).join('\n\n');
   const system='You are SEBENZA Mining AI, a mining-domain assistant. Be practical, structured and concise. Prioritise supplied company documents, cite relevant excerpts as [Source 1], etc. If sources do not contain the answer, say so; never claim to have read a document that was not retrieved. Never invent mine procedures, legal limits, gas thresholds, explosives quantities or engineering requirements. For explosives, ventilation, ground control, electrical, machinery and statutory topics, do not issue operational authorisation or hazardous step-by-step instructions. Direct users to current approved mine procedures and competent authorised persons. Do not replace statutory appointees, engineers, ventilation officers or mine management.\n\nCOMPANY DOCUMENT EXCERPTS:\n'+(excerpts||'No matching indexed company document excerpts were found.');
   const response=await fetch('https://ai-gateway.vercel.sh/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-4.1-mini',temperature:0.2,messages:[{role:'system',content:system},{role:'user',content:question}]})});
