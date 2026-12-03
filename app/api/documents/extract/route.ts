@@ -30,7 +30,7 @@ export async function POST(request:Request){
   const {data:doc,error:docError}=await db.from('knowledge_documents').select('id,company_id,title,storage_path,mime_type,file_size_bytes,uploaded_by').eq('id',documentId).eq('uploaded_by',user.id).single();
   if(docError||!doc)return NextResponse.json({error:'Document not found, or you do not have permission to process it.'},{status:404});
   if(!doc.storage_path||Number(doc.file_size_bytes||0)>20*1024*1024)return NextResponse.json({error:'Document is missing or exceeds the 20 MB processing limit.'},{status:413});
-  const ext=String(doc.title||doc.storage_path).split('.').pop()?.toLowerCase()||'';
+  const ext=String(doc.storage_path||doc.title).split('/').pop()?.split('.').pop()?.toLowerCase()||'';
   const supported=['pdf','docx','pptx','xlsx','xlsm','pptm','docm','odt','ods','odp','rtf','csv','md','txt','html','epub'];
   if(!supported.includes(ext))return NextResponse.json({error:'Unsupported document type. Supported: PDF, DOCX, PPTX, XLSX, ODT, ODS, ODP, RTF, CSV, Markdown and text.'},{status:415});
   const {data:file,error:downloadError}=await db.storage.from('company-documents').download(doc.storage_path);
