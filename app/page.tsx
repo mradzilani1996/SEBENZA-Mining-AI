@@ -42,7 +42,7 @@ export default function Home() {
           <a href="#knowledge" onClick={() => setMenuOpen(false)}>Knowledge</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
         </nav>
-        <a className="nav-action" href="#ask-sebenza">OPEN WORKSPACE <ArrowUpRight size={15}/></a>
+        <a className="nav-action" href="/workspace">OPEN WORKSPACE <ArrowUpRight size={15}/></a>
       </header>
 
       <section className="hero" id="top">
@@ -50,7 +50,7 @@ export default function Home() {
           <div className="hero-label"><span className="label-rule"/> WORK SMARTER. MINE SAFER.</div>
           <h1>Mining intelligence.<br/><em>Made for mines.</em></h1>
           <p className="hero-lead">A mining-focused intelligence workspace for operations, engineering, safety and the technical knowledge behind every shift.</p>
-          <div className="hero-actions"><a href="#ask-sebenza" className="button-primary">EXPLORE THE WORKSPACE <ChevronRight size={17}/></a><span className="hero-note"><i/> PLATFORM PREVIEW</span></div>
+          <div className="hero-actions"><a href="/workspace" className="button-primary">EXPLORE THE WORKSPACE <ChevronRight size={17}/></a><span className="hero-note"><i/> PLATFORM PREVIEW</span></div>
         </div>
         <div className="hero-art logo-art">
           <img src="https://at.adobe.com/pWFZCuG8JWRaY8gQ" alt="SEBENZA Mining AI official logo — Work Smarter. Mine Safer. Product of Matt Group Pty Ltd." loading="eager" fetchPriority="high" decoding="async"/>
@@ -98,7 +98,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="knowledge-banner" id="knowledge"><div className="knowledge-symbol"><MessageSquare size={24}/></div><div><div className="eyebrow">THE SEBENZA PRINCIPLE</div><h2>Mining is specialised. Your AI should be too.</h2><p>A purpose-built intelligence platform, developed with mining realities in mind.</p></div><a href="#ask-sebenza">EXPLORE <ArrowUpRight size={16}/></a></section>
+      <section className="knowledge-banner" id="knowledge"><div className="knowledge-symbol"><MessageSquare size={24}/></div><div><div className="eyebrow">THE SEBENZA PRINCIPLE</div><h2>Mining is specialised. Your AI should be too.</h2><p>A purpose-built intelligence platform, developed with mining realities in mind.</p></div><a href="/workspace">OPEN WORKSPACE <ArrowUpRight size={16}/></a></section>
       <footer className="site-footer" id="about"><a className="footer-logo" href="#top"><span className="logo-mark"><Pickaxe size={18}/></span><b>SEBENZA MINING AI</b></a><span>MINING INTELLIGENCE PLATFORM</span><span>PRODUCT OF <b>MATT GROUP (PTY) LTD</b></span></footer>
     </main>
   );
