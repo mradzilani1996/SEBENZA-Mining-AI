@@ -94,7 +94,7 @@ export default function WorkspacePage(){
 
  return <main className="mining-app">
    <aside className={mobileNav?'app-sidebar app-sidebar-open':'app-sidebar'}>
-     <div className="app-brand"><span><HardHat size={21}/></span><div><b>SEBENZA</b><small>MINING AI</small></div><button className="sidebar-close" onClick={()=>setMobileNav(false)}><X size={17}/></button></div>
+     <div className="app-brand"><img className="workspace-logo-image" src="https://at.adobe.com/BRTtqt0XtKdzXm8l" alt="SEBENZA Mining AI official logo"/><div><b>SEBENZA</b><small>MINING AI</small></div><button className="sidebar-close" onClick={()=>setMobileNav(false)}><X size={17}/></button></div>
      <div className="company-switch"><small>ACTIVE WORKSPACE</small><b>{company.name}</b><span>{company.role.replace('_',' ').toUpperCase()} <ChevronDown size={13}/></span></div>
      <div className="sidebar-label">MINING DISCIPLINES</div>
      <nav className="module-nav">{modules.map(m=>{const I=m.icon;return <button key={m.key} className={active===m.key?'module-link active':'module-link'} onClick={()=>{setActive(m.key);setMobileNav(false);setNotice('');}}><I size={17}/><span>{m.name}</span><ChevronRight size={14}/></button>})}</nav>
