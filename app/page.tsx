@@ -53,7 +53,7 @@ export default function Home() {
           <div className="hero-actions"><a href="/workspace" className="button-primary">EXPLORE THE WORKSPACE <ChevronRight size={17}/></a><span className="hero-note"><i/> PLATFORM PREVIEW</span></div>
         </div>
         <div className="hero-art logo-art">
-          <img src="https://at.adobe.com/pWFZCuG8JWRaY8gQ" alt="SEBENZA Mining AI official logo — Work Smarter. Mine Safer. Product of Matt Group Pty Ltd." loading="eager" fetchPriority="high" decoding="async"/>
+          <img src="https://at.adobe.com/BRTtqt0XtKdzXm8l" alt="SEBENZA Mining AI official logo — Work Smarter. Mine Safer. Product of Matt Group Pty Ltd." loading="eager" fetchPriority="high" decoding="async"/>
         </div>
         <div className="hero-bottom"><span>A MATT GROUP (PTY LTD) PRODUCT</span><span>MINING INTELLIGENCE PLATFORM <b>↗</b></span></div>
       </section>
@@ -99,7 +99,7 @@ export default function Home() {
       </section>
 
       <section className="knowledge-banner" id="knowledge"><div className="knowledge-symbol"><MessageSquare size={24}/></div><div><div className="eyebrow">THE SEBENZA PRINCIPLE</div><h2>Mining is specialised. Your AI should be too.</h2><p>A purpose-built intelligence platform, developed with mining realities in mind.</p></div><a href="/workspace">OPEN WORKSPACE <ArrowUpRight size={16}/></a></section>
-      <footer className="site-footer" id="about"><a className="footer-logo" href="#top"><span className="logo-mark"><Pickaxe size={18}/></span><b>SEBENZA MINING AI</b></a><span>MINING INTELLIGENCE PLATFORM</span><span>PRODUCT OF <b>MATT GROUP (PTY) LTD</b></span></footer>
+      <footer className="site-footer" id="about"><a className="footer-logo" href="#top"><img className="footer-brand-image" src="https://at.adobe.com/BRTtqt0XtKdzXm8l" alt="SEBENZA Mining AI — Product of Matt Group (Pty) Ltd"/><b>SEBENZA MINING AI</b></a><span>MINING INTELLIGENCE PLATFORM</span><span>PRODUCT OF <b>MATT GROUP (PTY) LTD</b></span></footer>
     </main>
   );
 }
