@@ -14,9 +14,9 @@ export async function POST(request:Request){
   if(threadError||!thread||thread.company_id!==body.companyId)return NextResponse.json({error:'Conversation is not part of your company workspace.'},{status:403});
   const {error:messageError}=await db.from('chat_messages').insert({thread_id:threadId,company_id:thread.company_id,user_id:user.id,role:'user',content:question});
   if(messageError)return NextResponse.json({error:messageError.message},{status:400});
-  const words=question.toLowerCase().split(/[^a-z0-9]+/).filter((x:string)=>x.length>3).slice(0,6);
-  let chunks:any[]=[];
-  if(words.length){const safe=words.map((x:string)=>x.replace(/[%_,()]/g,''));const {data}=await db.from('knowledge_chunks').select('content,document_id,metadata').eq('company_id',thread.company_id).or(safe.map((x:string)=>'content.ilike.%'+x+'%').join(',')).limit(8);chunks=data||[];}
+  const {data:matched,error:searchError}=await db.from('knowledge_chunks').select('content,document_id,metadata').eq('company_id',thread.company_id).textSearch('search_vector',question,{type:'websearch',config:'english'}).limit(8);
+  if(searchError)return NextResponse.json({error:'Company knowledge search failed: '+searchError.message},{status:500});
+  const chunks=matched||[];
   const ids=[...new Set(chunks.map(x=>x.document_id))];let citations:any[]=[];
   if(ids.length){const {data}=await db.from('knowledge_documents').select('id,title,document_type').eq('company_id',thread.company_id).in('id',ids);citations=data||[];}
   const key=process.env.AI_GATEWAY_API_KEY;
