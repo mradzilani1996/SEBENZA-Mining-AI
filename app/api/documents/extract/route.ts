@@ -36,7 +36,7 @@ export async function POST(request:Request){
   const {data:file,error:downloadError}=await db.storage.from('company-documents').download(doc.storage_path);
   if(downloadError||!file)return NextResponse.json({error:'The private document could not be downloaded for processing.'},{status:400});
   const buffer=Buffer.from(await file.arrayBuffer());
-  const parsed=await officeParser.parseOffice(buffer,{fileType:ext,extractAttachments:false,ocr:false});
+  const parsed=await officeParser.parseOffice(buffer,{fileType:ext as any,extractAttachments:false,ocr:false});
   const extracted=await parsed.to('text');
   const textContent=String(extracted?.value||'').trim();
   if(textContent.length<20)return NextResponse.json({error:'No usable text was found. This may be a scanned PDF or an image-only document; OCR is not enabled yet.'},{status:422});
