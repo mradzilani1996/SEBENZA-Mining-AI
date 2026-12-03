@@ -5,13 +5,13 @@ A standalone mining intelligence workspace by Matt Group (Pty) Ltd.
 ## Implemented foundations
 - Next.js App Router, TypeScript and Supabase authentication.
 - Company workspace onboarding and owner membership creation.
-- Company-scoped Row Level Security and private document storage.
+- Company-scoped Row Level Security, private document storage and company invitation codes.\n- Operational audit events for production, equipment, maintenance, ventilation, safety, explosives, corrective actions and document changes.
 - Six specialist areas with dedicated operational registers:
   - Mining & production: shift reports, tonnes, development metres, constraints and handover actions.
   - Fleet & engineering: equipment asset register and maintenance work-order records.
   - Ventilation & ground: inspection locations, airflow readings, gas observation fields and action tracking.
   - Safety & compliance: hazards, incidents, near misses, risk assessments, audit findings and corrective actions.
-  - Explosives & stores: batch/lot traceability for receipt, issue, return, transfers and reconciliation records.
+  - Explosives & stores: batch/lot traceability for receipt, issue, return, transfers and reconciliation records, plus a verified-stock balance view.
   - Mine knowledge: private document library and text/Markdown/CSV chunk indexing.
 - Status tracking, search, refresh and company-scoped records.
 - Authenticated server-side AI endpoint using Vercel AI Gateway, with retrieval limited to the signed-in company's indexed knowledge chunks and source-document citations.
